@@ -322,6 +322,9 @@ def main():
               bezier((700, 500), (745, 555), (705, 620), tip))
     curve(d, strand, (210, 145, 55, 255), 13)
     curve(d, strand, (255, 222, 130, 255), 8)
+    # Broth sheen sparkles riding the slurp strand.
+    for x, y, r in [(585, 478, 11), (672, 452, 9), (722, 548, 10)]:
+        sparkle(d, x, y, r, (255, 246, 200, 235))
     # Hanging lifted noodles from chopstick tips.
     for dx in (-34, -16, 0, 17, 34):
         seq = bezier((tip[0] + dx, tip[1] - 62), (tip[0] + dx - 22, tip[1] - 8),
@@ -375,6 +378,8 @@ def main():
     img.alpha_composite(vig)
 
     final = img.convert("RGB").resize((1024, 1024), Image.LANCZOS)
+    if final.size != (1024, 1024):
+        raise ValueError(f"expected 1024x1024 output, got {final.size}")
     parent = os.path.dirname(os.path.abspath(out))
     os.makedirs(parent, exist_ok=True)
     final.save(out, "PNG", optimize=True)
